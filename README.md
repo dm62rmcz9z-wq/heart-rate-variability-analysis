@@ -1,115 +1,104 @@
+# Heart Rate Variability Analysis
+
+Heart rate variability analysis comparing younger and older adults using Python, HRV metrics, statistical testing and Poincaré plots.
+
 ## Project Overview
 
-This project investigates differences in heart rate and heart rate variability between younger and older individuals using the Fantasia heart rate dataset.
+This project investigates differences in heart rate and heart rate variability between younger and older adults using the Fantasia ECG dataset.
 
-The analysis focuses on several heart rate variability metrics, including:
+Annotated heartbeat recordings are processed to calculate heart rate variability metrics. The project then uses statistical testing and data visualisation to compare the younger and older participant groups.
 
-* Mean heart rate in beats per minute
-* Root Mean Square of Successive Differences (RMSSD)
-* Percentage of successive RR intervals differing by more than 50 milliseconds (pNN50)
-* Poincaré plots of consecutive RR intervals
-
-Statistical tests and data visualisations are used to examine how these measurements vary according to age group and sex.
+The analysis includes Poincaré plots, independent-samples t-tests and visual comparisons of heart rate variability according to age and sex.
 
 ## Objectives
 
 The main objectives of this project are to:
 
-1. Combine heart rate variability measurements with participant information.
-2. Process normal-to-normal RR intervals from individual recordings.
-3. Produce Poincaré plots to visualise beat-to-beat variability.
-4. Compare mean heart rate and RMSSD between younger and older participants.
-5. Examine associations between age, sex, RMSSD, pNN50 and mean heart rate.
-6. Discuss the limitations of using a t-test for heart rate variability analysis.
+- Process annotated ECG heartbeat recordings.
+- Identify normal-to-normal heartbeat intervals.
+- Calculate heart rate and heart rate variability metrics.
+- Compare younger and older participant groups.
+- Create Poincaré plots to visualise beat-to-beat variability.
+- Test whether Mean BPM and RMSSD differ between age groups.
+- Explore relationships between heart rate variability, age and sex.
+- Evaluate the suitability and limitations of the t-test for this analysis.
 
 ## Dataset
 
-The project uses the Fantasia dataset, which contains heart rate recordings from:
+The project uses the Fantasia heart rate dataset, which contains ECG recordings from 20 healthy participants:
 
-* 10 younger individuals
-* 10 older individuals
+- 10 younger adults
+- 10 older adults
+- Equal numbers of male and female participants
 
-Participant information includes age and sex. Heart rate measurements include mean BPM, RMSSD and pNN50.
+Each recording is approximately 120 minutes long and was collected while the participant watched the film *Fantasia* in a supine position.
 
-The dataset is not included in this repository unless its original licence permits redistribution.
+The heartbeat files contain the timing and classification of each recorded heartbeat.
 
-## Methods
+## HRV Metrics
 
-### Data Preparation
+The following heart rate variability metrics are calculated:
 
-The heart rate variability measurements were merged with participant information using the recording filename.
+- **Mean NN:** Mean duration of normal-to-normal heartbeat intervals.
+- **Mean BPM:** Mean number of heartbeats per minute.
+- **SDNN:** Standard deviation of all normal-to-normal intervals.
+- **RMSSD:** Root mean square of successive differences between normal-to-normal intervals.
+- **pNN20:** Percentage of successive interval differences greater than 20 milliseconds.
+- **pNN50:** Percentage of successive interval differences greater than 50 milliseconds.
 
-For the Poincaré plot analysis, only normal-to-normal RR intervals were retained. Rows containing missing values were removed before visualisation.
+## Project Files
 
-### Statistical Analysis
+### `hrv.py`
 
-Independent-samples t-tests were used to compare:
+Contains the main heartbeat-processing code.
 
-* Mean BPM between younger and older participants
-* RMSSD between younger and older participants
+The script:
 
-Additional exploratory comparisons were conducted according to sex for:
+- Reads individual heartbeat CSV files.
+- Removes rows containing missing values.
+- Calculates intervals between consecutive heartbeats.
+- Identifies normal-to-normal intervals.
+- Calculates Mean NN, Mean BPM, SDNN, RMSSD, pNN20 and pNN50.
+- Returns `None` for HRV metrics when fewer than 500 valid intervals are available.
+- Processes multiple heartbeat recordings.
+- Handles errors while continuing to process valid files.
+- Saves the calculated results as `fantasia.csv`.
 
-* RMSSD
-* Mean BPM
-* pNN50
+### `hrv_analysis.ipynb`
 
-### Visualisation
+Contains the exploratory analysis, statistical testing and visualisation.
 
-The project includes:
+The notebook includes:
 
-* Poincaré plots
-* Box plots
-* Scatter plots
-* Regression trend lines
-* Mean and standard-error visualisations
-
-## Key Findings
-
-The analysis found no statistically significant difference in mean BPM between the younger and older groups.
-
-However, RMSSD was significantly higher in the younger group, suggesting that younger participants had greater heart rate variability than older participants.
-
-The Poincaré plots supported this result. Younger participants generally showed a wider dispersion of consecutive RR intervals, while older participants showed tighter clustering.
-
-These findings suggest that heart rate variability may be more sensitive to ageing than mean heart rate.
-
-## Limitations
-
-The dataset contains only 20 participants, consisting of 10 younger and 10 older individuals. This small sample size limits the generalisability of the findings.
-
-The independent-samples t-test is also sensitive to outliers and does not capture the temporal structure or complexity of heartbeat recordings.
-
-Future analysis could consider:
-
-* Non-parametric statistical tests
-* Detrended Fluctuation Analysis
-* Additional frequency-domain HRV measurements
-* Larger and more diverse participant samples
-
-## Technologies
-
-The analysis was completed using Python and Jupyter Notebook.
-
-Main libraries:
-
-* pandas
-* NumPy
-* Matplotlib
-* seaborn
-* SciPy
-* hrv
+- Loading the calculated HRV results.
+- Merging HRV measurements with participant age and sex information.
+- Displaying the complete processed dataset.
+- Creating Poincaré plots for the participant recordings.
+- Comparing younger and older participant groups.
+- Performing independent-samples t-tests.
+- Visualising Mean BPM and RMSSD by age group.
+- Exploring RMSSD, Mean BPM and pNN50 according to age and sex.
+- Discussing the statistical results and limitations.
 
 ## Repository Structure
 
 ```text
 heart-rate-variability-analysis/
 ├── README.md
-├── hrv_analysis.ipynb
 ├── requirements.txt
-├── .gitignore
-├── data/
-└── figures/
+├── hrv.py
+├── hrv_analysis.ipynb
+│
+└── Upload-Coursework2-2/
+    ├── investigating_hrv_dataset/
+    │   ├── y01.csv
+    │   ├── y02.csv
+    │   └── ...
+    │
+    ├── fantasia_individuals.csv
+    │
+    └── File_out/
+        └── fantasia.csv
 ```
 
 ## Installation
@@ -118,24 +107,89 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/heart-rate-variability-analysis.git
+```
+
+Enter the repository folder:
+
+```bash
 cd heart-rate-variability-analysis
 ```
 
-Install the required packages:
+Install the required Python packages:
 
 ```bash
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
-Open the notebook:
+## Running the Project
+
+Run the heartbeat-processing script:
+
+```bash
+python3 hrv.py
+```
+
+The processed HRV results will be saved to:
+
+```text
+Upload-Coursework2-2/File_out/fantasia.csv
+```
+
+Open the analysis notebook:
 
 ```bash
 jupyter notebook hrv_analysis.ipynb
 ```
 
+Run the notebook cells from top to bottom.
+
+## Technologies Used
+
+- Python
+- pandas
+- NumPy
+- Matplotlib
+- seaborn
+- SciPy
+- Jupyter Notebook
+
+## Statistical Analysis
+
+Independent-samples t-tests are used to compare:
+
+- Mean BPM between younger and older adults.
+- RMSSD between younger and older adults.
+
+The project also uses graphical analysis to examine the distribution of the measurements and compare the statistical findings with the patterns shown by the Poincaré plots.
+
+## Main Findings
+
+The analysis found no statistically significant difference in Mean BPM between the younger and older participant groups.
+
+RMSSD was higher among younger participants, indicating greater beat-to-beat heart rate variability in the younger group.
+
+The Poincaré plots also generally showed wider dispersion for younger participants and tighter clustering for older participants.
+
+These results suggest that heart rate variability may show age-related differences that are not apparent from mean heart rate alone.
+
+## Limitations
+
+The dataset contains only 20 participants, which limits the generalisability and statistical power of the analysis.
+
+The independent-samples t-test also relies on assumptions including independence, approximate normality and appropriate treatment of variance.
+
+The test may be sensitive to:
+
+- Small sample size
+- Outliers
+- Non-normal distributions
+- Unequal group variances
+
+Alternative approaches could include non-parametric tests, additional HRV metrics and analysis using a larger participant sample.
+
 ## Author
 
-Zhaojun Yao
+**Zhaojun Yao**
 
-MSc Data Science
+MSc Data Science  
 University of Exeter
